@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akhya Interiors — Your Space. Your Style. Your Akhya.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#" data-go="home">AKHYA <span>Interiors</span></a>
+  <button class="link" data-go="admin">Admin</button>
+</header>
+<ol id="progress" hidden>
+  <li data-p="s1">Your details</li><li data-p="s2">Your rooms</li><li data-p="s3">Your design</li>
+</ol>
+
+<main>
+<section id="home" class="view on">
+  <div class="hero">
+    <div>
+      <h1>Transform Your Space Into Something Extraordinary.</h1>
+      <p class="lead">Discover, personalize, and visualize interiors designed around your lifestyle.</p>
+      <button class="btn" data-go="s1">Design My Space</button>
+      <a class="btn ghost" href="#styles">Explore Our Designs</a>
+    </div>
+    <svg viewBox="0 0 400 300" class="art" aria-hidden="true">
+      <rect width="400" height="300" rx="18" fill="#E7DFD2"/><rect y="230" width="400" height="70" fill="#C8AE8B"/>
+      <rect x="40" y="150" width="210" height="70" rx="14" fill="#8A7968"/><rect x="40" y="120" width="210" height="45" rx="14" fill="#9C8A78"/>
+      <rect x="300" y="60" width="4" height="170" fill="#2B2724"/><ellipse cx="302" cy="60" rx="30" ry="18" fill="#A57C52"/>
+      <rect x="90" y="60" width="110" height="60" rx="4" fill="#F7F3EC" stroke="#2B2724" stroke-width="3"/>
+    </svg>
+  </div>
+  <h2 id="styles">Popular design styles</h2><div class="chips" id="styleList"></div>
+  <h2>Services</h2><div class="grid" id="svcList"></div>
+  <h2>How it works</h2>
+  <ol class="how"><li><b>Tell us about you</b>Share your details and project type.</li><li><b>Describe your rooms</b>Add sizes, styles and photos.</li><li><b>Design it</b>Arrange furniture and finishes, then send it to our team.</li></ol>
+  <blockquote class="quote">“They understood our home before we finished explaining it.” <cite>Sample testimonial</cite></blockquote>
+  <footer>Akhya Interiors    
+         Check our Instagram page   -  akhya_interiors · +91 72598 47434 <small></small></footer>
+</section>
+
+<section id="s1" class="view narrow">
+  <h2>Let's Get to Know You</h2>
+  <p class="lead">Tell us a little about yourself so our team can personalize your interior design experience.</p>
+  <label>Full name<input id="c_name" autocomplete="name"><em data-e="name"></em></label>
+  <div class="row"><label>Code<select id="c_code"><option>+91</option><option>+1</option><option>+44</option><option>+971</option><option>+65</option></select></label>
+  <label class="grow">Phone number<input id="c_phone" inputmode="numeric"><em data-e="phone"></em></label></div>
+  <label>Email address<input id="c_email" type="email" autocomplete="email"><em data-e="email"></em></label>
+  <label>City or project location<input id="c_city"><em data-e="city"></em></label>
+  <fieldset><legend>Property type</legend><div class="cards" id="propCards"></div><em data-e="prop"></em></fieldset>
+  <fieldset><legend>Project type</legend><div class="cards" id="projCards"></div><em data-e="proj"></em></fieldset>
+  <label>Budget range (optional)<select id="c_budget"><option value="">Prefer not to say</option><option>Under ₹5 lakh</option><option>₹5–10 lakh</option><option>₹10–25 lakh</option><option>₹25 lakh+</option></select></label>
+  <div class="nav"><span></span><button class="btn" id="to2">Continue to Room Details</button></div>
+</section>
+
+<section id="s2" class="view">
+  <h2>Tell Us About Your Space</h2>
+  <p class="lead">Select the rooms you want to transform and tell us how you would like to use them.</p>
+  <div class="cards" id="roomCards"></div>
+  <div id="roomCfg"></div>
+  <aside class="summary" id="roomSummary"></aside>
+  <em data-e="rooms"></em>
+  <div class="nav"><button class="btn ghost" data-go="s1">Back to My Details</button><button class="btn" id="to3">Continue to Visualization</button></div>
+</section>
+
+<section id="s3" class="view">
+  <h2>Imagine Your Space. Design Your Style.</h2>
+  <div class="tabs" id="roomTabs"></div>
+  <div class="studio">
+    <aside class="lib"><h3>Library</h3><div id="lib"></div></aside>
+    <div class="stage">
+      <div class="bar" id="presets"></div>
+      <svg id="canvas" viewBox="0 0 600 400" role="img" aria-label="2D room planner"></svg>
+      <div class="bar">
+        <label>Walls <span id="walls" class="sw"></span></label><label>Floor <span id="floors" class="sw"></span></label>
+        <button class="btn small ghost" id="btnBefore">Before / after</button><button class="btn small ghost" id="btnReset">Reset room</button>
+      </div>
+      <p class="hint">2D planner: drag furniture to move it. A 3D view is not included in this build.</p>
+    </div>
+    <aside class="panel" id="panel"></aside>
+  </div>
+  <div class="nav"><button class="btn ghost" data-go="s2">Back to rooms</button><button class="btn" id="toReview">Review my design</button></div>
+</section>
+
+<section id="review" class="view narrow">
+  <h2>Your Dream Space Is Taking Shape</h2>
+  <div id="reviewBody"></div>
+  <div class="nav wrap"><button class="btn ghost" data-go="s1">Edit Customer Details</button><button class="btn ghost" data-go="s2">Edit Room Details</button><button class="btn ghost" data-go="s3">Continue Designing</button><button class="btn ghost" id="btnSave">Save Design</button><button class="btn" id="btnSubmit">Submit Design Request</button></div>
+  <p class="hint" id="saveMsg" role="status"></p>
+</section>
+
+<section id="done" class="view narrow center">
+  <h2>Thank You for Choosing Akhya Interiors!</h2>
+  <p class="lead">Your design preferences have been recorded. Our team can review your requirements and contact you about the next steps.</p>
+  <p>Project reference: <b id="refNo"></b></p>
+  <p class="notice">Prototype mode: this request is stored in this browser only. No server has received it. Connect a backend to enable real submissions.</p>
+  <button class="btn" data-go="home">Back to home</button>
+</section>
+
+<section id="admin" class="view narrow">
+  <h2>Admin dashboard</h2>
+  <p class="notice">server-side authentication and role-based access.</p>
+  <div id="adminBody"></div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

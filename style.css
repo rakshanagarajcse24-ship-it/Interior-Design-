@@ -1,0 +1,58 @@
+:root{--ivory:#F7F3EC;--cream:#EFE8DC;--sand:#D9CBB8;--taupe:#8A7968;--char:#ba7744;--brass:#9A6F42;--err:#A23B2A;--r:14px}
+@media(prefers-color-scheme:dark){:root{--ivory:#1F1C1A;--cream:#2A2623;--sand:#3C3631;--taupe:#B3A392;--char:#F1EBE2;--brass:#D2A56F;--err:#E88A78}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--char);font:400 16px/1.6 Jost,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0)}
+h1,h2,h3,.logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1}
+h1{font-size:clamp(2.3rem,6vw,4rem);margin:0 0 1rem}h2{font-size:2rem;margin:2.5rem 0 .5rem}h3{margin:.2rem 0 .6rem}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1rem,4vw,3rem);border-bottom:1px solid var(--sand)}
+.logo{font-size:1.5rem;letter-spacing:.12em;text-decoration:none;color:var(--char)}.logo span{color:var(--brass)}
+main{padding:0 clamp(1rem,4vw,3rem) 4rem;max-width:1280px;margin:auto}
+.view{display:none}.view.on{display:block;animation:in .3s}.narrow{max-width:720px;margin:auto}.center{text-align:center}
+@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}*{transition:none!important}}
+.lead{font-size:1.15rem;color:var(--taupe);max-width:60ch}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;padding:4rem 0 1rem}
+.art{width:100%;height:auto}
+.btn{display:inline-block;background:var(--char);color:var(--ivory);border:1px solid var(--char);border-radius:99px;padding:.75rem 1.6rem;font:500 1rem Jost,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn.ghost{background:transparent;color:var(--char);border-color:var(--taupe)}.btn.small{padding:.35rem 1rem;font-size:.9rem}
+.link{background:none;border:0;color:var(--taupe);cursor:pointer;font:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}.chips span{border:1px solid var(--taupe);border-radius:99px;padding:.4rem 1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
+.grid div{background:var(--cream);border-radius:var(--r);padding:1.4rem 1.2rem;font-family:"Cormorant Garamond",serif;font-size:1.35rem}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;padding-left:1.2rem}.how b{display:block;font-size:1.1rem}
+.quote{margin:3rem 0;font:italic 1.6rem "Cormorant Garamond",serif;border-left:3px solid var(--brass);padding-left:1.2rem}.quote cite{display:block;font:.9rem Jost;color:var(--taupe)}
+footer{border-top:1px solid var(--sand);padding-top:1.2rem;color:var(--taupe)}
+#progress{display:flex;gap:.5rem;list-style:none;margin:1.2rem auto;padding:0 1rem;max-width:720px}
+#progress[hidden]{display:none}
+#progress li{flex:1;padding-top:.5rem;border-top:4px solid var(--sand);color:var(--taupe);font-size:.9rem}#progress li.on{border-color:var(--brass);color:var(--char);font-weight:500}
+label{display:block;margin:1rem 0;font-weight:500}.row{display:flex;gap:1rem}.grow{flex:1}
+input,select,textarea{width:100%;margin-top:.3rem;padding:.7rem .8rem;border:1px solid var(--sand);border-radius:10px;background:var(--cream);color:var(--char);font:inherit}
+input[type=range]{padding:0}input[type=file]{padding:.5rem}
+em{display:block;color:var(--err);font-style:normal;font-size:.88rem;min-height:1.1em}
+fieldset{border:0;padding:0;margin:1.2rem 0}legend{font-weight:500;margin-bottom:.4rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.7rem}
+.card{background:var(--cream);border:2px solid transparent;border-radius:var(--r);padding:1rem;cursor:pointer;text-align:left;color:var(--char);font:inherit;transition:border-color .15s}
+.card[aria-pressed=true]{border-color:var(--brass);background:var(--sand)}
+.nav{display:flex;justify-content:space-between;gap:.8rem;margin-top:2rem}.nav.wrap{flex-wrap:wrap;justify-content:flex-start}
+.cfg{background:var(--cream);border-radius:var(--r);padding:1rem 1.2rem;margin:1rem 0}.cfg summary{cursor:pointer;font:600 1.3rem "Cormorant Garamond",serif}
+.cfg .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 1rem}
+.thumbs{display:flex;flex-wrap:wrap;gap:.6rem}.thumbs figure{margin:0;position:relative}.thumbs img{width:96px;height:72px;object-fit:cover;border-radius:8px}
+.thumbs button{position:absolute;top:2px;right:2px;border:0;border-radius:50%;width:22px;height:22px;cursor:pointer}
+.summary{background:var(--cream);border-radius:var(--r);padding:1rem 1.2rem;margin-top:1rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}.tabs .card{padding:.4rem 1.1rem;border-radius:99px}
+.studio{display:grid;grid-template-columns:230px 1fr 250px;gap:1rem;align-items:start}
+.lib,.panel{background:var(--cream);border-radius:var(--r);padding:1rem;max-height:620px;overflow:auto}
+.lib details{border-bottom:1px solid var(--sand);padding:.3rem 0}.lib summary{cursor:pointer;font-weight:500}
+.lib button{display:block;width:100%;text-align:left;background:var(--ivory);border:1px solid var(--sand);border-radius:8px;margin:.3rem 0;padding:.4rem .6rem;color:var(--char);font:inherit;cursor:pointer}
+.lib small{color:var(--taupe)}
+#canvas{width:100%;background:var(--cream);border-radius:var(--r);touch-action:none}
+#canvas .it{cursor:grab}#canvas .it text{font:11px Jost,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:2px;pointer-events:none}
+#canvas .sel rect{stroke:var(--brass);stroke-width:3;stroke-dasharray:6 3}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin:.6rem 0}.bar label{margin:0;display:flex;gap:.4rem;align-items:center}
+.sw{display:inline-flex;gap:.3rem}.sw button{width:26px;height:26px;border-radius:50%;border:2px solid var(--ivory);outline:1px solid var(--taupe);cursor:pointer}.sw button[aria-pressed=true]{outline:3px solid var(--brass)}
+.hint{color:var(--taupe);font-size:.9rem}.notice{background:var(--cream);border-left:3px solid var(--brass);padding:.7rem 1rem;border-radius:8px;font-size:.92rem}
+.rev{background:var(--cream);border-radius:var(--r);padding:1rem 1.2rem;margin:1rem 0}.rev svg{width:100%;max-width:420px;border-radius:10px}
+.adm{background:var(--cream);border-radius:var(--r);padding:1rem;margin:1rem 0}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:2rem}.studio{grid-template-columns:1fr}.lib,.panel{max-height:none}}
